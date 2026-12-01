@@ -1,0 +1,60 @@
+{
+ "batches": [
+  {
+   "batch_id": "b001",
+   "job_id": "dc73j35hdvas73btc9jg",
+   "backend": "ibm_kingston",
+   "shots": 100000,
+   "qubits_measured": 156,
+   "qubits_accepted": 149,
+   "raw_bits_harvested": 15600000,
+   "stream_bits": 14900000,
+   "qpu_charge_seconds": 28,
+   "job_created": "2026-12-01T03:05:48.373752Z",
+   "h_claimed_per_bit": "0.922187",
+   "h_stream_mcv": "0.995913",
+   "h_stream_markov": "0.998364",
+   "raw_bits_per_pulse": 632,
+   "first_index": 0,
+   "pulse_count": 23572,
+   "first_pulse_time": "2026-12-01T04:00:00Z",
+   "period_seconds": 3600,
+   "merkle_root": "ef36918b226a5beb9dfdc687d52a5c371c3dee02fe709cdda0c7b5e09b9c769c",
+   "slices_dropped_rct": 3,
+   "slices_dropped_apt": 0,
+   "calibration_median_accepted": {
+    "t1_s": "0.000262969",
+    "t2_s": "0.000143945",
+    "readout_error": "0.0100098"
+   }
+  },
+  {
+   "batch_id": "b002",
+   "job_id": "dc73jpeq4uuc73acgqkg",
+   "backend": "ibm_marrakesh",
+   "shots": 100000,
+   "qubits_measured": 156,
+   "qubits_accepted": 138,
+   "raw_bits_harvested": 15600000,
+   "stream_bits": 13800000,
+   "qpu_charge_seconds": 29,
+   "job_created": "2026-12-01T03:07:17.459823Z",
+   "h_claimed_per_bit": "0.903346",
+   "h_stream_mcv": "0.986144",
+   "h_stream_markov": "0.987162",
+   "raw_bits_per_pulse": 640,
+   "first_index": 23572,
+   "pulse_count": 21561,
+   "first_pulse_time": "2029-08-09T08:00:00Z",
+   "period_seconds": 3600,
+   "merkle_root": "9faa26fc3321f202779c113394c98c55395b0ef725050a89c5e90cd86d3d6069",
+   "slices_dropped_rct": 1,
+   "slices_dropped_apt": 0,
+   "calibration_median_accepted": {
+    "t1_s": "0.000165943",
+    "t2_s": "8.54696e-05",
+    "readout_error": "0.0219727"
+   }
+  }
+ ]
+}

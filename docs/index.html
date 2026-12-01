@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collapse · verifiable quantum randomness beacon</title><meta name="description" content="Verifiable quantum randomness from IBM quantum computers, signed with post-quantum ML-DSA.">
+<meta property="og:title" content="Collapse · verifiable quantum randomness beacon"><meta property="og:description" content="Verifiable quantum randomness from IBM quantum computers, signed with post-quantum ML-DSA.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css">
+</head><body data-page="home">
+<header class="top"><a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28"> Collapse</a><nav><a href="index.html" class=on>Live beacon</a><a href="draw.html">Fair draw</a><a href="verify.html">Verify</a><a href="archive.html">Archive</a><a href="how.html">How it works</a><a href="https://github.com/Forrest-Jones/collapse">GitHub</a></nav></header>
+<main>
+<section class="hero">
+  <p class="eyebrow">Quantum randomness beacon · post-quantum signed</p>
+  <h1>Fair draws from <span class="grad">wavefunction collapse</span>.</h1>
+  <p class="lede">Every hour Collapse publishes a 512-bit random value distilled from real qubit measurements on IBM quantum computers, mixed with the drand League of Entropy beacon, chained to the previous value, and signed with ML-DSA (FIPS 204). Anyone can recompute every winner, dice roll and shuffle, and check it, right in the browser.</p>
+  <div class="cta"><a class="btn" href="draw.html">Run a provably fair draw</a><a class="btn ghost" href="verify.html">Verify the chain</a></div>
+  <div class="stats">
+    <div><b id="stat-pulses">–</b><span>pulses published</span></div>
+    <div><b id="stat-bits">–</b><span>raw qubit bits harvested</span></div>
+    <div><b id="stat-reserve">–</b><span>hourly pulses committed in advance</span></div>
+    <div><b id="stat-qpu">–</b><span>of IBM QPU time used</span></div>
+  </div>
+</section>
+<section>
+  <h2>Latest pulse</h2>
+  <div id="latest"><p class="muted">Loading…</p></div>
+  <p class="next">Next pulse <b id="next-index"></b> in <b id="next-count">–</b></p>
+</section>
+<section class="grid3">
+  <div class="card"><h3>1 · Measure</h3><p>156 qubits on IBM Heron processors are put in superposition with a Hadamard gate and measured 100,000 times. Each measurement is a fresh quantum coin flip.</p></div>
+  <div class="card"><h3>2 · Test &amp; commit</h3><p>NIST SP 800-90B health tests screen every qubit, a conservative min-entropy estimate sets the conditioning ratio, and all future pulses are locked in a signed Merkle root before any are revealed.</p></div>
+  <div class="card"><h3>3 · Publish &amp; prove</h3><p>Each hour one slice is revealed, conditioned with SHA3-512, mixed with drand, chained and signed with quantum-safe ML-DSA-65. Draws derive from it deterministically.</p></div>
+</section>
+<section>
+  <h2>Built for draws people argue about</h2>
+  <div class="grid3">
+    <div class="card"><h3>Sweepstakes &amp; raffles</h3><p>Commit the entrant list's fingerprint, name the future pulse, and publish a link anyone can use to re-run the pick.</p></div>
+    <div class="card"><h3>Crypto drops &amp; NFT mints</h3><p>Allowlist winners, trait assignment, or mint order from a public, chained, quantum-seeded value instead of a block hash miners can nudge.</p></div>
+    <div class="card"><h3>Games, audits &amp; selection</h3><p>Tournament seeding, loot tables, audit sampling, jury or committee selection: any time "we picked randomly" has to hold up to scrutiny.</p></div>
+  </div>
+</section>
+<section>
+  <h2>Quantum sources</h2>
+  <div class="table-wrap"><table><thead><tr><th>Batch</th><th>Processor</th><th>IBM job ID</th><th>Data</th><th>Min-entropy claim</th><th>QPU</th></tr></thead><tbody id="sources"></tbody></table></div>
+  <p class="muted">Health reports: <a href="batches/b001-health.json">b001</a> · <a href="batches/b002-health.json">b002</a>. How much to trust these, and what this is not: <a href="how.html">trust model</a>.</p>
+</section>
+</main>
+<footer><p>Collapse by Forrest Jones · MIT license · <a href="https://github.com/Forrest-Jones/collapse">source</a> · Quantum bits from IBM Quantum hardware via the Open Plan; not affiliated with or endorsed by IBM, NIST or drand.</p></footer>
+<script type="module" src="assets/app.js"></script>
+</body></html>

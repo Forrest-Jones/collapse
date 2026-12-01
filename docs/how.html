@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it works & trust model · Collapse</title><meta name="description" content="Verifiable quantum randomness from IBM quantum computers, signed with post-quantum ML-DSA.">
+<meta property="og:title" content="How it works & trust model · Collapse"><meta property="og:description" content="Verifiable quantum randomness from IBM quantum computers, signed with post-quantum ML-DSA.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css">
+</head><body data-page="how">
+<header class="top"><a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28"> Collapse</a><nav><a href="index.html">Live beacon</a><a href="draw.html">Fair draw</a><a href="verify.html">Verify</a><a href="archive.html">Archive</a><a href="how.html" class=on>How it works</a><a href="https://github.com/Forrest-Jones/collapse">GitHub</a></nav></header>
+<main>
+<section class="narrow prose">
+  <h1>How it works, and how far to trust it</h1>
+  <h2>The pipeline</h2>
+  <ol>
+    <li><b>Harvest.</b> A circuit applies a Hadamard gate to all 156 qubits of an IBM Heron processor and measures them; 100,000 shots per job. Two jobs so far (<code>ibm_kingston</code>, <code>ibm_marrakesh</code>) used 57 seconds of QPU time on IBM's free Open Plan and produced 31.2 million raw bits. The raw data, job metadata and a calibration snapshot (T1, T2, readout error) are kept offline until revealed.</li>
+    <li><b>Health tests.</b> Each qubit's stream is screened with the NIST SP 800-90B repetition count test and adaptive proportion test (α = 2<sup>-20</sup>) and a most-common-value min-entropy estimate. Qubits below 0.9 bits of min-entropy per bit are discarded (7 on kingston, 18 on marrakesh, mostly from readout bias). The accepted stream gets a conservative claim: the minimum of the worst accepted qubit's MCV estimate and the whole-stream MCV and Markov estimates (0.922 and 0.903 bits/bit). This is a subset of 90B's estimators, not a formal validation.</li>
+    <li><b>Conditioning.</b> Each pulse takes enough raw bits that bits × claimed min-entropy ≥ 512 + 64 (632 or 640 bits) and hashes them with SHA3-512, a 90B "vetted conditioning component". Slices that trip a health alarm are discarded before commitment.</li>
+    <li><b>Commitment.</b> All slices are hashed into a Merkle tree. The root, the hourly schedule, the IBM job ID and the health report hash are signed with ML-DSA-65 and published <i>before</i> any pulse from the batch. The operator can't later swap, reorder or cherry-pick bits.</li>
+    <li><b>Pulse.</b> At each scheduled hour one slice is revealed with its Merkle proof. <code>output = SHA3-512("collapse-pulse-v1" ‖ index ‖ previous_output ‖ SHA3-512(raw) ‖ drand_randomness)</code>, where drand is the League of Entropy quicknet round at that time. The record is signed with ML-DSA-65. The output excludes the signature, so ML-DSA's randomized signing can't be used to grind outputs. A GitHub Action publishes due pulses from the committed pool; no QPU calls happen in CI.</li>
+  </ol>
+  <h2 id="trust">Trust model, plainly</h2>
+  <p>You are trusting that <b>IBM's hardware and job records are genuine</b> and that <b>the operator (Forrest Jones) ran the harvest honestly</b>, i.e. that the committed bits really are the measurement results of the cited jobs. The signature proves who published a pulse and that it hasn't changed; it does not prove where the bits came from.</p>
+  <p>What limits the damage if that trust is misplaced: the bits were committed before use (no cherry-picking), and every output mixes in drand, which the operator can't predict or control. So <b>a draw's outcome is unpredictable to everyone, including the operator, until the pulse time, as long as either the quantum source or drand is honest</b>. The operator could, in principle, refuse to publish a pulse; the fixed schedule and the hash chain make any gap obvious.</p>
+  <h2 id="ibm">About the IBM job IDs</h2>
+  <p>Each pulse names the IBM Quantum job and backend its bits came from, and the batch records the job's timestamps and QPU charge. Job details and results are visible to the account owner on the IBM Quantum Platform (quantum.cloud.ibm.com → Workloads, searchable by job ID) and through <code>QiskitRuntimeService().job(job_id)</code>. They are not publicly viewable by third parties, so for outsiders the job ID is an audit pointer and not a proof. An auditor given access can match the raw bits to the job result.</p>
+  <h2 id="not">What this is not</h2>
+  <p>This is <b>not device-independent certified randomness</b>. In March 2025, a team from JPMorganChase, Quantinuum, Argonne and Oak Ridge national laboratories and UT Austin published in <i>Nature</i> a protocol in which a client sends hard-to-simulate random circuits to an untrusted 56-qubit Quantinuum H2-1 trapped-ion computer and verifies the samples with cross-entropy benchmarking against supercomputer runs and response-time limits, certifying 71,313 bits of entropy against a restricted adversary model (M. Liu et al., "Certified randomness using a trapped-ion quantum processor," <i>Nature</i> 640, 343–348 (2025), <a href="https://doi.org/10.1038/s41586-025-08737-1">doi:10.1038/s41586-025-08737-1</a>). Collapse does none of that: a Hadamard-and-measure circuit is trivial to simulate, so its outputs can't prove they came from a quantum computer. Collapse is a transparent, auditable, quantum-sourced beacon with honest documentation, built on a free plan.</p>
+  <h2>How it compares</h2>
+  <div class="table-wrap"><table><thead><tr><th></th><th>Entropy source</th><th>Publicly verifiable</th><th>Post-quantum signatures</th><th>Cost</th></tr></thead><tbody>
+    <tr><td><b>Collapse</b></td><td>IBM superconducting qubits + drand mix</td><td>Chain, signature, Merkle commitment, health tests, drand BLS, in-browser</td><td>ML-DSA-65 (FIPS 204)</td><td>Free, open source</td></tr>
+    <tr><td><a href="https://csrc.nist.gov/projects/interoperable-randomness-beacons">NIST Randomness Beacon</a></td><td>Two or more hardware RNGs hashed together (Intel CPU RNG + HSM RNG)</td><td>Hash chain, RSA signatures, precommitment; a pulse every 60 s</td><td>No (RSA)</td><td>Free public service</td></tr>
+    <tr><td><a href="https://drand.love">drand</a> (League of Entropy)</td><td>Threshold BLS across many independent operators</td><td>Yes, strongly (no single trusted party)</td><td>No (BLS12-381)</td><td>Free public service</td></tr>
+    <tr><td><a href="https://www.random.org">RANDOM.ORG</a></td><td>Atmospheric noise</td><td>Signed results via its API; no public chain</td><td>No</td><td>Free tier and paid plans</td></tr>
+    <tr><td><a href="https://www.quantinuum.com/products-solutions/quantum-origin">Quantinuum Quantum Origin</a></td><td>Quantum-seeded extractor for on-prem RNGs</td><td>Vendor-validated; not a public beacon</td><td>n/a (feeds key generation)</td><td>Commercial</td></tr>
+  </tbody></table></div>
+  <p class="muted">drand is the gold standard for trust minimization because no single operator can bias it. Collapse's pitch is different: quantum-sourced entropy, post-quantum signatures, and draw tooling on top, while borrowing drand's unpredictability.</p>
+</section>
+</main>
+<footer><p>Collapse by Forrest Jones · MIT license · <a href="https://github.com/Forrest-Jones/collapse">source</a> · Quantum bits from IBM Quantum hardware via the Open Plan; not affiliated with or endorsed by IBM, NIST or drand.</p></footer>
+<script type="module" src="assets/app.js"></script>
+</body></html>

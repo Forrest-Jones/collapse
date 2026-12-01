@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verify · Collapse</title><meta name="description" content="Verifiable quantum randomness from IBM quantum computers, signed with post-quantum ML-DSA.">
+<meta property="og:title" content="Verify · Collapse"><meta property="og:description" content="Verifiable quantum randomness from IBM quantum computers, signed with post-quantum ML-DSA.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css">
+</head><body data-page="verify">
+<header class="top"><a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28"> Collapse</a><nav><a href="index.html">Live beacon</a><a href="draw.html">Fair draw</a><a href="verify.html" class=on>Verify</a><a href="archive.html">Archive</a><a href="how.html">How it works</a><a href="https://github.com/Forrest-Jones/collapse">GitHub</a></nav></header>
+<main>
+<section class="narrow">
+  <h1>Verify</h1>
+  <p class="lede">Everything below runs in your browser with open-source code (<a href="https://github.com/paulmillr/noble-post-quantum">noble-post-quantum</a> for ML-DSA, <a href="https://github.com/paulmillr/noble-curves">noble-curves</a> for drand BLS). No trust in this page's server is needed beyond delivering the files; you can also run the <a href="https://github.com/Forrest-Jones/collapse#verify-it-yourself">CLI verifiers</a>.</p>
+  <div class="form"><div class="row"><label>Pulse index <input id="pulse" type="number" min="0"></label><button class="btn" id="go">Verify pulse</button><button class="btn ghost" id="chain">Verify entire chain</button></div>
+  <label>…or paste a pulse JSON <textarea id="paste" rows="4" placeholder='{"type":"collapse.pulse.v1", ...}'></textarea></label><button class="btn ghost" id="pasted">Verify pasted pulse</button></div>
+  <div id="result" class="out"></div>
+  <h2>What each check proves</h2>
+  <ul class="explain">
+    <li><b>ML-DSA-65 signature</b>: the pulse was signed by the Collapse key published at <a href="keys/mldsa65.pub">keys/mldsa65.pub</a> (key id in every record) and not altered since. ML-DSA is NIST's post-quantum signature standard (FIPS 204).</li>
+    <li><b>Chain link</b>: each pulse embeds the previous output, so history can't be rewritten without breaking every later pulse.</li>
+    <li><b>Committed schedule + Merkle proof</b>: the raw qubit bits for every future pulse were locked into a signed Merkle root at harvest time, so they can't be swapped or cherry-picked later.</li>
+    <li><b>Health</b>: the revealed raw bits pass the repetition count test, and the batch's signed SP 800-90B health report is hash-checked.</li>
+    <li><b>drand</b>: the mixed-in League of Entropy randomness is the genuine BLS-signed round for the pulse time, which didn't exist before then.</li>
+    <li><b>IBM job</b>: the raw bits are tied to a specific IBM Quantum job ID and backend. See <a href="how.html#ibm">what that does and doesn't prove</a>.</li>
+  </ul>
+</section>
+</main>
+<footer><p>Collapse by Forrest Jones · MIT license · <a href="https://github.com/Forrest-Jones/collapse">source</a> · Quantum bits from IBM Quantum hardware via the Open Plan; not affiliated with or endorsed by IBM, NIST or drand.</p></footer>
+<script type="module" src="assets/app.js"></script>
+</body></html>

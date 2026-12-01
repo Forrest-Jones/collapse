@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fair draw · Collapse</title><meta name="description" content="Verifiable quantum randomness from IBM quantum computers, signed with post-quantum ML-DSA.">
+<meta property="og:title" content="Fair draw · Collapse"><meta property="og:description" content="Verifiable quantum randomness from IBM quantum computers, signed with post-quantum ML-DSA.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css">
+</head><body data-page="draw">
+<header class="top"><a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28"> Collapse</a><nav><a href="index.html">Live beacon</a><a href="draw.html" class=on>Fair draw</a><a href="verify.html">Verify</a><a href="archive.html">Archive</a><a href="how.html">How it works</a><a href="https://github.com/Forrest-Jones/collapse">GitHub</a></nav></header>
+<main>
+<section class="narrow">
+  <h1>Provably fair draw</h1>
+  <p class="lede">Two steps. <b>Commit</b>: lock the entrant list and rules to a pulse that hasn't happened yet, and publish the commitment. <b>Reveal</b>: once that pulse is out, anyone recomputes the same result.</p>
+  <div class="form">
+    <label>Draw type <select id="kind"><option value="winners">Pick winners from a list</option><option value="shuffle">Shuffle a list</option><option value="dice">Roll dice</option><option value="lottery">Lottery numbers</option><option value="range">Random number in a range</option></select></label>
+    <label>Pulse index <input id="pulse" type="number" min="0"><small id="pulse-hint" class="muted"></small></label>
+    <label>Label (part of the commitment) <input id="label" placeholder="e.g. December giveaway"></label>
+    <label data-kinds="winners shuffle">Entries, one per line <textarea id="entries" rows="8" placeholder="alice@example.com&#10;bob&#10;carol"></textarea><small id="ehash" class="muted"></small></label>
+    <label data-kinds="winners">Number of winners <input id="winners" type="number" value="1" min="1"></label>
+    <div class="row" data-kinds="dice"><label>Sides <input id="sides" type="number" value="6" min="2"></label><label>Dice <input id="count" type="number" value="2" min="1" max="100"></label></div>
+    <div class="row" data-kinds="lottery"><label>Pick <input id="pick" type="number" value="6" min="1"></label><label>From 1 to <input id="lmax" type="number" value="49" min="1"></label></div>
+    <div class="row" data-kinds="range"><label>Min <input id="rmin" type="number" value="1"></label><label>Max <input id="rmax" type="number" value="100"></label></div>
+    <label data-kinds="winners shuffle" class="check"><input type="checkbox" id="share-entries"> Put the entries in the share link (skip for private lists; publish the list separately)</label>
+    <div class="cta"><button class="btn" id="commit">1 · Commit</button><button class="btn ghost" id="reveal">2 · Reveal</button></div>
+  </div>
+  <div id="commit-out" class="out"></div>
+  <div id="reveal-out" class="out"></div>
+  <details><summary>Rules that make it fair</summary><ul>
+    <li>Publish the commitment (fingerprint + spec, or the share link) <i>before</i> the pulse time. The pulse value can't be known by anyone until then: it mixes in a drand round that doesn't exist yet.</li>
+    <li>Entries are normalized (trimmed, blank lines dropped) and fingerprinted with SHA3-256. Changing one character changes the fingerprint.</li>
+    <li>The seed is SHA3-256("collapse-draw-v1" ‖ spec ‖ pulse output). Numbers come from SHA3-256 in counter mode with rejection sampling (no modulo bias); shuffles are Fisher–Yates.</li>
+    <li>The same math ships in the Python CLI (<code>collapse draw</code>) and this page, locked together by shared test vectors.</li>
+  </ul></details>
+</section>
+</main>
+<footer><p>Collapse by Forrest Jones · MIT license · <a href="https://github.com/Forrest-Jones/collapse">source</a> · Quantum bits from IBM Quantum hardware via the Open Plan; not affiliated with or endorsed by IBM, NIST or drand.</p></footer>
+<script type="module" src="assets/app.js"></script>
+</body></html>

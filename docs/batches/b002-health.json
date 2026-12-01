@@ -1,0 +1,1451 @@
+{
+ "batch_id": "b002",
+ "job_id": "dc73jpeq4uuc73acgqkg",
+ "backend": "ibm_marrakesh",
+ "methods": "NIST SP 800-90B section 4.4.1 RCT, 4.4.2 APT (W=1024), 6.3.1 MCV, 6.3.3 Markov; alpha=2^-20",
+ "shots": 100000,
+ "qubits_measured": 156,
+ "qubits_accepted": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  20,
+  21,
+  22,
+  24,
+  25,
+  28,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  60,
+  61,
+  62,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  112,
+  114,
+  115,
+  116,
+  117,
+  118,
+  120,
+  122,
+  123,
+  124,
+  125,
+  126,
+  127,
+  128,
+  129,
+  130,
+  131,
+  132,
+  133,
+  134,
+  135,
+  136,
+  137,
+  139,
+  140,
+  141,
+  142,
+  143,
+  144,
+  145,
+  146,
+  147,
+  148,
+  149,
+  150,
+  152,
+  153,
+  154,
+  155
+ ],
+ "qubits_rejected": [
+  19,
+  23,
+  26,
+  27,
+  29,
+  48,
+  58,
+  59,
+  63,
+  82,
+  83,
+  96,
+  111,
+  113,
+  119,
+  121,
+  138,
+  151
+ ],
+ "min_qubit_entropy_threshold": 0.9,
+ "per_qubit": [
+  {
+   "qubit": 0,
+   "ones_fraction": 0.50325,
+   "mcv_h": 0.9790236749236122,
+   "rct_longest": 16,
+   "apt_max": 552,
+   "accepted": true
+  },
+  {
+   "qubit": 1,
+   "ones_fraction": 0.50903,
+   "mcv_h": 0.9626814064346029,
+   "rct_longest": 18,
+   "apt_max": 558,
+   "accepted": true
+  },
+  {
+   "qubit": 2,
+   "ones_fraction": 0.50478,
+   "mcv_h": 0.9746795826966487,
+   "rct_longest": 17,
+   "apt_max": 548,
+   "accepted": true
+  },
+  {
+   "qubit": 3,
+   "ones_fraction": 0.51261,
+   "mcv_h": 0.9526522006654036,
+   "rct_longest": 14,
+   "apt_max": 569,
+   "accepted": true
+  },
+  {
+   "qubit": 4,
+   "ones_fraction": 0.4979,
+   "mcv_h": 0.9822975463355934,
+   "rct_longest": 16,
+   "apt_max": 551,
+   "accepted": true
+  },
+  {
+   "qubit": 5,
+   "ones_fraction": 0.50006,
+   "mcv_h": 0.9881236030039268,
+   "rct_longest": 17,
+   "apt_max": 567,
+   "accepted": true
+  },
+  {
+   "qubit": 6,
+   "ones_fraction": 0.49837,
+   "mcv_h": 0.9836377226178825,
+   "rct_longest": 19,
+   "apt_max": 555,
+   "accepted": true
+  },
+  {
+   "qubit": 7,
+   "ones_fraction": 0.51029,
+   "mcv_h": 0.9591435509706583,
+   "rct_longest": 18,
+   "apt_max": 550,
+   "accepted": true
+  },
+  {
+   "qubit": 8,
+   "ones_fraction": 0.49373,
+   "mcv_h": 0.9704617000541107,
+   "rct_longest": 15,
+   "apt_max": 557,
+   "accepted": true
+  },
+  {
+   "qubit": 9,
+   "ones_fraction": 0.50247,
+   "mcv_h": 0.9812433962559745,
+   "rct_longest": 19,
+   "apt_max": 551,
+   "accepted": true
+  },
+  {
+   "qubit": 10,
+   "ones_fraction": 0.49742,
+   "mcv_h": 0.9809301499891737,
+   "rct_longest": 18,
+   "apt_max": 556,
+   "accepted": true
+  },
+  {
+   "qubit": 11,
+   "ones_fraction": 0.48864,
+   "mcv_h": 0.9561460355325829,
+   "rct_longest": 19,
+   "apt_max": 551,
+   "accepted": true
+  },
+  {
+   "qubit": 12,
+   "ones_fraction": 0.49349,
+   "mcv_h": 0.9697834707422056,
+   "rct_longest": 16,
+   "apt_max": 555,
+   "accepted": true
+  },
+  {
+   "qubit": 13,
+   "ones_fraction": 0.50593,
+   "mcv_h": 0.9714230755853132,
+   "rct_longest": 16,
+   "apt_max": 547,
+   "accepted": true
+  },
+  {
+   "qubit": 14,
+   "ones_fraction": 0.50048,
+   "mcv_h": 0.9869221800693817,
+   "rct_longest": 18,
+   "apt_max": 548,
+   "accepted": true
+  },
+  {
+   "qubit": 15,
+   "ones_fraction": 0.5088,
+   "mcv_h": 0.9633281507232833,
+   "rct_longest": 17,
+   "apt_max": 556,
+   "accepted": true
+  },
+  {
+   "qubit": 16,
+   "ones_fraction": 0.49759,
+   "mcv_h": 0.981414286764062,
+   "rct_longest": 17,
+   "apt_max": 563,
+   "accepted": true
+  },
+  {
+   "qubit": 17,
+   "ones_fraction": 0.49857,
+   "mcv_h": 0.9842083913264034,
+   "rct_longest": 17,
+   "apt_max": 561,
+   "accepted": true
+  },
+  {
+   "qubit": 18,
+   "ones_fraction": 0.50158,
+   "mcv_h": 0.983780368459695,
+   "rct_longest": 21,
+   "apt_max": 559,
+   "accepted": true
+  },
+  {
+   "qubit": 19,
+   "ones_fraction": 0.40159,
+   "mcv_h": 0.7311982684632281,
+   "rct_longest": 20,
+   "apt_max": 664,
+   "accepted": false
+  },
+  {
+   "qubit": 20,
+   "ones_fraction": 0.49942,
+   "mcv_h": 0.9866362756063503,
+   "rct_longest": 18,
+   "apt_max": 562,
+   "accepted": true
+  },
+  {
+   "qubit": 21,
+   "ones_fraction": 0.50172,
+   "mcv_h": 0.9833809959321974,
+   "rct_longest": 15,
+   "apt_max": 545,
+   "accepted": true
+  },
+  {
+   "qubit": 22,
+   "ones_fraction": 0.505,
+   "mcv_h": 0.9740560251358313,
+   "rct_longest": 18,
+   "apt_max": 555,
+   "accepted": true
+  },
+  {
+   "qubit": 23,
+   "ones_fraction": 0.46456,
+   "mcv_h": 0.8902976751649158,
+   "rct_longest": 18,
+   "apt_max": 597,
+   "accepted": false
+  },
+  {
+   "qubit": 24,
+   "ones_fraction": 0.48929,
+   "mcv_h": 0.9579662072495425,
+   "rct_longest": 15,
+   "apt_max": 572,
+   "accepted": true
+  },
+  {
+   "qubit": 25,
+   "ones_fraction": 0.50005,
+   "mcv_h": 0.9881522206099908,
+   "rct_longest": 17,
+   "apt_max": 557,
+   "accepted": true
+  },
+  {
+   "qubit": 26,
+   "ones_fraction": 0.45659,
+   "mcv_h": 0.8691543655984114,
+   "rct_longest": 18,
+   "apt_max": 596,
+   "accepted": false
+  },
+  {
+   "qubit": 27,
+   "ones_fraction": 0.53477,
+   "mcv_h": 0.8920894202803895,
+   "rct_longest": 19,
+   "apt_max": 596,
+   "accepted": false
+  },
+  {
+   "qubit": 28,
+   "ones_fraction": 0.50277,
+   "mcv_h": 0.9803892497235841,
+   "rct_longest": 17,
+   "apt_max": 559,
+   "accepted": true
+  },
+  {
+   "qubit": 29,
+   "ones_fraction": 0.08531,
+   "mcv_h": 0.1250605731509976,
+   "rct_longest": 147,
+   "apt_max": 982,
+   "accepted": false
+  },
+  {
+   "qubit": 30,
+   "ones_fraction": 0.49106,
+   "mcv_h": 0.9629344454707057,
+   "rct_longest": 18,
+   "apt_max": 559,
+   "accepted": true
+  },
+  {
+   "qubit": 31,
+   "ones_fraction": 0.51174,
+   "mcv_h": 0.9550830067873394,
+   "rct_longest": 18,
+   "apt_max": 553,
+   "accepted": true
+  },
+  {
+   "qubit": 32,
+   "ones_fraction": 0.50311,
+   "mcv_h": 0.9794218329667088,
+   "rct_longest": 16,
+   "apt_max": 554,
+   "accepted": true
+  },
+  {
+   "qubit": 33,
+   "ones_fraction": 0.51422,
+   "mcv_h": 0.9481646772828571,
+   "rct_longest": 22,
+   "apt_max": 572,
+   "accepted": true
+  },
+  {
+   "qubit": 34,
+   "ones_fraction": 0.51781,
+   "mcv_h": 0.9382087382804477,
+   "rct_longest": 19,
+   "apt_max": 582,
+   "accepted": true
+  },
+  {
+   "qubit": 35,
+   "ones_fraction": 0.48923,
+   "mcv_h": 0.9577980943522946,
+   "rct_longest": 17,
+   "apt_max": 553,
+   "accepted": true
+  },
+  {
+   "qubit": 36,
+   "ones_fraction": 0.49029,
+   "mcv_h": 0.9607710010219408,
+   "rct_longest": 16,
+   "apt_max": 548,
+   "accepted": true
+  },
+  {
+   "qubit": 37,
+   "ones_fraction": 0.52634,
+   "mcv_h": 0.9148272503425302,
+   "rct_longest": 14,
+   "apt_max": 594,
+   "accepted": true
+  },
+  {
+   "qubit": 38,
+   "ones_fraction": 0.49365,
+   "mcv_h": 0.9702355878930341,
+   "rct_longest": 17,
+   "apt_max": 568,
+   "accepted": true
+  },
+  {
+   "qubit": 39,
+   "ones_fraction": 0.52253,
+   "mcv_h": 0.9252235954977733,
+   "rct_longest": 17,
+   "apt_max": 582,
+   "accepted": true
+  },
+  {
+   "qubit": 40,
+   "ones_fraction": 0.49761,
+   "mcv_h": 0.9814712548024869,
+   "rct_longest": 17,
+   "apt_max": 562,
+   "accepted": true
+  },
+  {
+   "qubit": 41,
+   "ones_fraction": 0.51587,
+   "mcv_h": 0.94358022173323,
+   "rct_longest": 15,
+   "apt_max": 556,
+   "accepted": true
+  },
+  {
+   "qubit": 42,
+   "ones_fraction": 0.5094,
+   "mcv_h": 0.9616416047660817,
+   "rct_longest": 17,
+   "apt_max": 576,
+   "accepted": true
+  },
+  {
+   "qubit": 43,
+   "ones_fraction": 0.50808,
+   "mcv_h": 0.9653546336737988,
+   "rct_longest": 17,
+   "apt_max": 556,
+   "accepted": true
+  },
+  {
+   "qubit": 44,
+   "ones_fraction": 0.50285,
+   "mcv_h": 0.9801615634004961,
+   "rct_longest": 18,
+   "apt_max": 568,
+   "accepted": true
+  },
+  {
+   "qubit": 45,
+   "ones_fraction": 0.49433,
+   "mcv_h": 0.9721586812128772,
+   "rct_longest": 17,
+   "apt_max": 568,
+   "accepted": true
+  },
+  {
+   "qubit": 46,
+   "ones_fraction": 0.48137,
+   "mcv_h": 0.9359443678475793,
+   "rct_longest": 20,
+   "apt_max": 572,
+   "accepted": true
+  },
+  {
+   "qubit": 47,
+   "ones_fraction": 0.50335,
+   "mcv_h": 0.9787393441384924,
+   "rct_longest": 13,
+   "apt_max": 556,
+   "accepted": true
+  },
+  {
+   "qubit": 48,
+   "ones_fraction": 0.4507,
+   "mcv_h": 0.8537274967923366,
+   "rct_longest": 18,
+   "apt_max": 605,
+   "accepted": false
+  },
+  {
+   "qubit": 49,
+   "ones_fraction": 0.5197,
+   "mcv_h": 0.9329950204894765,
+   "rct_longest": 17,
+   "apt_max": 563,
+   "accepted": true
+  },
+  {
+   "qubit": 50,
+   "ones_fraction": 0.51904,
+   "mcv_h": 0.934813525350266,
+   "rct_longest": 20,
+   "apt_max": 573,
+   "accepted": true
+  },
+  {
+   "qubit": 51,
+   "ones_fraction": 0.5045,
+   "mcv_h": 0.9754735946357352,
+   "rct_longest": 16,
+   "apt_max": 553,
+   "accepted": true
+  },
+  {
+   "qubit": 52,
+   "ones_fraction": 0.51632,
+   "mcv_h": 0.9423324612508559,
+   "rct_longest": 19,
+   "apt_max": 564,
+   "accepted": true
+  },
+  {
+   "qubit": 53,
+   "ones_fraction": 0.50282,
+   "mcv_h": 0.9802469415259751,
+   "rct_longest": 18,
+   "apt_max": 558,
+   "accepted": true
+  },
+  {
+   "qubit": 54,
+   "ones_fraction": 0.5018,
+   "mcv_h": 0.9831528330957465,
+   "rct_longest": 17,
+   "apt_max": 557,
+   "accepted": true
+  },
+  {
+   "qubit": 55,
+   "ones_fraction": 0.49508,
+   "mcv_h": 0.9742827418991135,
+   "rct_longest": 16,
+   "apt_max": 563,
+   "accepted": true
+  },
+  {
+   "qubit": 56,
+   "ones_fraction": 0.50091,
+   "mcv_h": 0.9856931959731869,
+   "rct_longest": 16,
+   "apt_max": 553,
+   "accepted": true
+  },
+  {
+   "qubit": 57,
+   "ones_fraction": 0.49291,
+   "mcv_h": 0.9681457426468333,
+   "rct_longest": 19,
+   "apt_max": 559,
+   "accepted": true
+  },
+  {
+   "qubit": 58,
+   "ones_fraction": 0.75978,
+   "mcv_h": 0.38975324660816546,
+   "rct_longest": 54,
+   "apt_max": 921,
+   "accepted": false
+  },
+  {
+   "qubit": 59,
+   "ones_fraction": 0.66026,
+   "mcv_h": 0.5904881723839069,
+   "rct_longest": 28,
+   "apt_max": 737,
+   "accepted": false
+  },
+  {
+   "qubit": 60,
+   "ones_fraction": 0.50005,
+   "mcv_h": 0.9881522206099908,
+   "rct_longest": 19,
+   "apt_max": 548,
+   "accepted": true
+  },
+  {
+   "qubit": 61,
+   "ones_fraction": 0.5096,
+   "mcv_h": 0.9610798642948728,
+   "rct_longest": 17,
+   "apt_max": 547,
+   "accepted": true
+  },
+  {
+   "qubit": 62,
+   "ones_fraction": 0.49306,
+   "mcv_h": 0.9685691133342818,
+   "rct_longest": 15,
+   "apt_max": 564,
+   "accepted": true
+  },
+  {
+   "qubit": 63,
+   "ones_fraction": 0.50936,
+   "mcv_h": 0.961753979331859,
+   "rct_longest": 23,
+   "apt_max": 566,
+   "accepted": false
+  },
+  {
+   "qubit": 64,
+   "ones_fraction": 0.49789,
+   "mcv_h": 0.9822690455795484,
+   "rct_longest": 15,
+   "apt_max": 555,
+   "accepted": true
+  },
+  {
+   "qubit": 65,
+   "ones_fraction": 0.50489,
+   "mcv_h": 0.9743677699477682,
+   "rct_longest": 16,
+   "apt_max": 550,
+   "accepted": true
+  },
+  {
+   "qubit": 66,
+   "ones_fraction": 0.4949,
+   "mcv_h": 0.9737726796900905,
+   "rct_longest": 15,
+   "apt_max": 562,
+   "accepted": true
+  },
+  {
+   "qubit": 67,
+   "ones_fraction": 0.47863,
+   "mcv_h": 0.9284039512277938,
+   "rct_longest": 15,
+   "apt_max": 581,
+   "accepted": true
+  },
+  {
+   "qubit": 68,
+   "ones_fraction": 0.4972,
+   "mcv_h": 0.9803038631066349,
+   "rct_longest": 20,
+   "apt_max": 549,
+   "accepted": true
+  },
+  {
+   "qubit": 69,
+   "ones_fraction": 0.52135,
+   "mcv_h": 0.9284588470046924,
+   "rct_longest": 17,
+   "apt_max": 566,
+   "accepted": true
+  },
+  {
+   "qubit": 70,
+   "ones_fraction": 0.51431,
+   "mcv_h": 0.9479142368905368,
+   "rct_longest": 17,
+   "apt_max": 567,
+   "accepted": true
+  },
+  {
+   "qubit": 71,
+   "ones_fraction": 0.50142,
+   "mcv_h": 0.984236930736984,
+   "rct_longest": 19,
+   "apt_max": 554,
+   "accepted": true
+  },
+  {
+   "qubit": 72,
+   "ones_fraction": 0.52138,
+   "mcv_h": 0.928376504129365,
+   "rct_longest": 16,
+   "apt_max": 563,
+   "accepted": true
+  },
+  {
+   "qubit": 73,
+   "ones_fraction": 0.51079,
+   "mcv_h": 0.9577420611094081,
+   "rct_longest": 15,
+   "apt_max": 558,
+   "accepted": true
+  },
+  {
+   "qubit": 74,
+   "ones_fraction": 0.4921,
+   "mcv_h": 0.9658617032100405,
+   "rct_longest": 17,
+   "apt_max": 562,
+   "accepted": true
+  },
+  {
+   "qubit": 75,
+   "ones_fraction": 0.50462,
+   "mcv_h": 0.9751332498496944,
+   "rct_longest": 17,
+   "apt_max": 548,
+   "accepted": true
+  },
+  {
+   "qubit": 76,
+   "ones_fraction": 0.52339,
+   "mcv_h": 0.9228703017905191,
+   "rct_longest": 16,
+   "apt_max": 567,
+   "accepted": true
+  },
+  {
+   "qubit": 77,
+   "ones_fraction": 0.49987,
+   "mcv_h": 0.9879232957850496,
+   "rct_longest": 16,
+   "apt_max": 549,
+   "accepted": true
+  },
+  {
+   "qubit": 78,
+   "ones_fraction": 0.49902,
+   "mcv_h": 0.9854932286594431,
+   "rct_longest": 17,
+   "apt_max": 541,
+   "accepted": true
+  },
+  {
+   "qubit": 79,
+   "ones_fraction": 0.50261,
+   "mcv_h": 0.9808447310892922,
+   "rct_longest": 17,
+   "apt_max": 552,
+   "accepted": true
+  },
+  {
+   "qubit": 80,
+   "ones_fraction": 0.50088,
+   "mcv_h": 0.9857789048057989,
+   "rct_longest": 16,
+   "apt_max": 552,
+   "accepted": true
+  },
+  {
+   "qubit": 81,
+   "ones_fraction": 0.5,
+   "mcv_h": 0.9882953172258477,
+   "rct_longest": 17,
+   "apt_max": 548,
+   "accepted": true
+  },
+  {
+   "qubit": 82,
+   "ones_fraction": 0.64319,
+   "mcv_h": 0.6279562736959309,
+   "rct_longest": 27,
+   "apt_max": 706,
+   "accepted": false
+  },
+  {
+   "qubit": 83,
+   "ones_fraction": 0.52962,
+   "mcv_h": 0.905937251005104,
+   "rct_longest": 24,
+   "apt_max": 586,
+   "accepted": false
+  },
+  {
+   "qubit": 84,
+   "ones_fraction": 0.50011,
+   "mcv_h": 0.9879805235578902,
+   "rct_longest": 16,
+   "apt_max": 549,
+   "accepted": true
+  },
+  {
+   "qubit": 85,
+   "ones_fraction": 0.50659,
+   "mcv_h": 0.9695574657299794,
+   "rct_longest": 17,
+   "apt_max": 559,
+   "accepted": true
+  },
+  {
+   "qubit": 86,
+   "ones_fraction": 0.51153,
+   "mcv_h": 0.9556703723996381,
+   "rct_longest": 19,
+   "apt_max": 553,
+   "accepted": true
+  },
+  {
+   "qubit": 87,
+   "ones_fraction": 0.50304,
+   "mcv_h": 0.9796209535432199,
+   "rct_longest": 17,
+   "apt_max": 564,
+   "accepted": true
+  },
+  {
+   "qubit": 88,
+   "ones_fraction": 0.51089,
+   "mcv_h": 0.9574619278087451,
+   "rct_longest": 17,
+   "apt_max": 560,
+   "accepted": true
+  },
+  {
+   "qubit": 89,
+   "ones_fraction": 0.51139,
+   "mcv_h": 0.9560620834872388,
+   "rct_longest": 16,
+   "apt_max": 556,
+   "accepted": true
+  },
+  {
+   "qubit": 90,
+   "ones_fraction": 0.52793,
+   "mcv_h": 0.9105108676547833,
+   "rct_longest": 19,
+   "apt_max": 576,
+   "accepted": true
+  },
+  {
+   "qubit": 91,
+   "ones_fraction": 0.52801,
+   "mcv_h": 0.9102940349876828,
+   "rct_longest": 18,
+   "apt_max": 578,
+   "accepted": true
+  },
+  {
+   "qubit": 92,
+   "ones_fraction": 0.49827,
+   "mcv_h": 0.9833524735879519,
+   "rct_longest": 16,
+   "apt_max": 561,
+   "accepted": true
+  },
+  {
+   "qubit": 93,
+   "ones_fraction": 0.5037,
+   "mcv_h": 0.9777446310940487,
+   "rct_longest": 18,
+   "apt_max": 556,
+   "accepted": true
+  },
+  {
+   "qubit": 94,
+   "ones_fraction": 0.49436,
+   "mcv_h": 0.9722435831265714,
+   "rct_longest": 16,
+   "apt_max": 558,
+   "accepted": true
+  },
+  {
+   "qubit": 95,
+   "ones_fraction": 0.51376,
+   "mcv_h": 0.9494453910976749,
+   "rct_longest": 19,
+   "apt_max": 592,
+   "accepted": true
+  },
+  {
+   "qubit": 96,
+   "ones_fraction": 0.50956,
+   "mcv_h": 0.9611921947460228,
+   "rct_longest": 22,
+   "apt_max": 551,
+   "accepted": false
+  },
+  {
+   "qubit": 97,
+   "ones_fraction": 0.50585,
+   "mcv_h": 0.9716493755004939,
+   "rct_longest": 16,
+   "apt_max": 563,
+   "accepted": true
+  },
+  {
+   "qubit": 98,
+   "ones_fraction": 0.50466,
+   "mcv_h": 0.9750198195755212,
+   "rct_longest": 16,
+   "apt_max": 559,
+   "accepted": true
+  },
+  {
+   "qubit": 99,
+   "ones_fraction": 0.50772,
+   "mcv_h": 0.9663689525191733,
+   "rct_longest": 18,
+   "apt_max": 546,
+   "accepted": true
+  },
+  {
+   "qubit": 100,
+   "ones_fraction": 0.53058,
+   "mcv_h": 0.9033457193301401,
+   "rct_longest": 17,
+   "apt_max": 586,
+   "accepted": true
+  },
+  {
+   "qubit": 101,
+   "ones_fraction": 0.48879,
+   "mcv_h": 0.9565658696701779,
+   "rct_longest": 18,
+   "apt_max": 563,
+   "accepted": true
+  },
+  {
+   "qubit": 102,
+   "ones_fraction": 0.49436,
+   "mcv_h": 0.9722435831265714,
+   "rct_longest": 18,
+   "apt_max": 559,
+   "accepted": true
+  },
+  {
+   "qubit": 103,
+   "ones_fraction": 0.5121,
+   "mcv_h": 0.9540766550049595,
+   "rct_longest": 15,
+   "apt_max": 567,
+   "accepted": true
+  },
+  {
+   "qubit": 104,
+   "ones_fraction": 0.514,
+   "mcv_h": 0.9487770495419972,
+   "rct_longest": 15,
+   "apt_max": 556,
+   "accepted": true
+  },
+  {
+   "qubit": 105,
+   "ones_fraction": 0.50492,
+   "mcv_h": 0.9742827418991135,
+   "rct_longest": 15,
+   "apt_max": 542,
+   "accepted": true
+  },
+  {
+   "qubit": 106,
+   "ones_fraction": 0.5117,
+   "mcv_h": 0.955194867361381,
+   "rct_longest": 16,
+   "apt_max": 559,
+   "accepted": true
+  },
+  {
+   "qubit": 107,
+   "ones_fraction": 0.50018,
+   "mcv_h": 0.9877802363652851,
+   "rct_longest": 18,
+   "apt_max": 567,
+   "accepted": true
+  },
+  {
+   "qubit": 108,
+   "ones_fraction": 0.4969,
+   "mcv_h": 0.9794502770668965,
+   "rct_longest": 18,
+   "apt_max": 554,
+   "accepted": true
+  },
+  {
+   "qubit": 109,
+   "ones_fraction": 0.50722,
+   "mcv_h": 0.9677789226920875,
+   "rct_longest": 18,
+   "apt_max": 569,
+   "accepted": true
+  },
+  {
+   "qubit": 110,
+   "ones_fraction": 0.50025,
+   "mcv_h": 0.9875799772027617,
+   "rct_longest": 17,
+   "apt_max": 552,
+   "accepted": true
+  },
+  {
+   "qubit": 111,
+   "ones_fraction": 0.39835,
+   "mcv_h": 0.7234724267395646,
+   "rct_longest": 19,
+   "apt_max": 652,
+   "accepted": false
+  },
+  {
+   "qubit": 112,
+   "ones_fraction": 0.50945,
+   "mcv_h": 0.9615011489698175,
+   "rct_longest": 17,
+   "apt_max": 569,
+   "accepted": true
+  },
+  {
+   "qubit": 113,
+   "ones_fraction": 0.55709,
+   "mcv_h": 0.8335766023415394,
+   "rct_longest": 17,
+   "apt_max": 616,
+   "accepted": false
+  },
+  {
+   "qubit": 114,
+   "ones_fraction": 0.4927,
+   "mcv_h": 0.967553234070694,
+   "rct_longest": 16,
+   "apt_max": 555,
+   "accepted": true
+  },
+  {
+   "qubit": 115,
+   "ones_fraction": 0.50366,
+   "mcv_h": 0.9778582775921919,
+   "rct_longest": 17,
+   "apt_max": 551,
+   "accepted": true
+  },
+  {
+   "qubit": 116,
+   "ones_fraction": 0.5116,
+   "mcv_h": 0.9554745570669619,
+   "rct_longest": 18,
+   "apt_max": 560,
+   "accepted": true
+  },
+  {
+   "qubit": 117,
+   "ones_fraction": 0.51056,
+   "mcv_h": 0.9583865759373639,
+   "rct_longest": 15,
+   "apt_max": 562,
+   "accepted": true
+  },
+  {
+   "qubit": 118,
+   "ones_fraction": 0.50175,
+   "mcv_h": 0.9832954306050214,
+   "rct_longest": 17,
+   "apt_max": 547,
+   "accepted": true
+  },
+  {
+   "qubit": 119,
+   "ones_fraction": 0.37091,
+   "mcv_h": 0.6596657426977505,
+   "rct_longest": 22,
+   "apt_max": 692,
+   "accepted": false
+  },
+  {
+   "qubit": 120,
+   "ones_fraction": 0.50511,
+   "mcv_h": 0.9737443482313678,
+   "rct_longest": 16,
+   "apt_max": 550,
+   "accepted": true
+  },
+  {
+   "qubit": 121,
+   "ones_fraction": 0.5462,
+   "mcv_h": 0.8618261475448701,
+   "rct_longest": 17,
+   "apt_max": 601,
+   "accepted": false
+  },
+  {
+   "qubit": 122,
+   "ones_fraction": 0.50756,
+   "mcv_h": 0.9668199918170408,
+   "rct_longest": 16,
+   "apt_max": 573,
+   "accepted": true
+  },
+  {
+   "qubit": 123,
+   "ones_fraction": 0.49606,
+   "mcv_h": 0.977062941595344,
+   "rct_longest": 19,
+   "apt_max": 552,
+   "accepted": true
+  },
+  {
+   "qubit": 124,
+   "ones_fraction": 0.50369,
+   "mcv_h": 0.9777730418723677,
+   "rct_longest": 18,
+   "apt_max": 556,
+   "accepted": true
+  },
+  {
+   "qubit": 125,
+   "ones_fraction": 0.51958,
+   "mcv_h": 0.9333254858299092,
+   "rct_longest": 15,
+   "apt_max": 565,
+   "accepted": true
+  },
+  {
+   "qubit": 126,
+   "ones_fraction": 0.49772,
+   "mcv_h": 0.9817846195620827,
+   "rct_longest": 20,
+   "apt_max": 550,
+   "accepted": true
+  },
+  {
+   "qubit": 127,
+   "ones_fraction": 0.50777,
+   "mcv_h": 0.96622803189322,
+   "rct_longest": 16,
+   "apt_max": 551,
+   "accepted": true
+  },
+  {
+   "qubit": 128,
+   "ones_fraction": 0.49975,
+   "mcv_h": 0.9875799772027617,
+   "rct_longest": 16,
+   "apt_max": 554,
+   "accepted": true
+  },
+  {
+   "qubit": 129,
+   "ones_fraction": 0.50239,
+   "mcv_h": 0.9814712548024869,
+   "rct_longest": 18,
+   "apt_max": 550,
+   "accepted": true
+  },
+  {
+   "qubit": 130,
+   "ones_fraction": 0.51502,
+   "mcv_h": 0.9459400761496568,
+   "rct_longest": 19,
+   "apt_max": 562,
+   "accepted": true
+  },
+  {
+   "qubit": 131,
+   "ones_fraction": 0.50418,
+   "mcv_h": 0.9763815767144198,
+   "rct_longest": 18,
+   "apt_max": 546,
+   "accepted": true
+  },
+  {
+   "qubit": 132,
+   "ones_fraction": 0.50807,
+   "mcv_h": 0.9653827994894828,
+   "rct_longest": 15,
+   "apt_max": 559,
+   "accepted": true
+  },
+  {
+   "qubit": 133,
+   "ones_fraction": 0.50948,
+   "mcv_h": 0.9614168821102014,
+   "rct_longest": 17,
+   "apt_max": 557,
+   "accepted": true
+  },
+  {
+   "qubit": 134,
+   "ones_fraction": 0.50013,
+   "mcv_h": 0.9879232957850496,
+   "rct_longest": 20,
+   "apt_max": 551,
+   "accepted": true
+  },
+  {
+   "qubit": 135,
+   "ones_fraction": 0.52139,
+   "mcv_h": 0.9283490575575891,
+   "rct_longest": 21,
+   "apt_max": 570,
+   "accepted": true
+  },
+  {
+   "qubit": 136,
+   "ones_fraction": 0.50505,
+   "mcv_h": 0.9739143453991095,
+   "rct_longest": 16,
+   "apt_max": 551,
+   "accepted": true
+  },
+  {
+   "qubit": 137,
+   "ones_fraction": 0.50856,
+   "mcv_h": 0.9640033261694477,
+   "rct_longest": 16,
+   "apt_max": 549,
+   "accepted": true
+  },
+  {
+   "qubit": 138,
+   "ones_fraction": 0.76313,
+   "mcv_h": 0.383466522543081,
+   "rct_longest": 34,
+   "apt_max": 819,
+   "accepted": false
+  },
+  {
+   "qubit": 139,
+   "ones_fraction": 0.5054,
+   "mcv_h": 0.9729229798629224,
+   "rct_longest": 15,
+   "apt_max": 549,
+   "accepted": true
+  },
+  {
+   "qubit": 140,
+   "ones_fraction": 0.5178,
+   "mcv_h": 0.9382363746882194,
+   "rct_longest": 16,
+   "apt_max": 578,
+   "accepted": true
+  },
+  {
+   "qubit": 141,
+   "ones_fraction": 0.49666,
+   "mcv_h": 0.9787677746746348,
+   "rct_longest": 19,
+   "apt_max": 550,
+   "accepted": true
+  },
+  {
+   "qubit": 142,
+   "ones_fraction": 0.51419,
+   "mcv_h": 0.948248167157288,
+   "rct_longest": 17,
+   "apt_max": 550,
+   "accepted": true
+  },
+  {
+   "qubit": 143,
+   "ones_fraction": 0.49713,
+   "mcv_h": 0.9801046474802558,
+   "rct_longest": 14,
+   "apt_max": 557,
+   "accepted": true
+  },
+  {
+   "qubit": 144,
+   "ones_fraction": 0.50394,
+   "mcv_h": 0.977062941595344,
+   "rct_longest": 18,
+   "apt_max": 556,
+   "accepted": true
+  },
+  {
+   "qubit": 145,
+   "ones_fraction": 0.5061,
+   "mcv_h": 0.9709423070742808,
+   "rct_longest": 18,
+   "apt_max": 552,
+   "accepted": true
+  },
+  {
+   "qubit": 146,
+   "ones_fraction": 0.50462,
+   "mcv_h": 0.9751332498496944,
+   "rct_longest": 17,
+   "apt_max": 544,
+   "accepted": true
+  },
+  {
+   "qubit": 147,
+   "ones_fraction": 0.49559,
+   "mcv_h": 0.9757289063630854,
+   "rct_longest": 16,
+   "apt_max": 558,
+   "accepted": true
+  },
+  {
+   "qubit": 148,
+   "ones_fraction": 0.49964,
+   "mcv_h": 0.9872653408464988,
+   "rct_longest": 16,
+   "apt_max": 556,
+   "accepted": true
+  },
+  {
+   "qubit": 149,
+   "ones_fraction": 0.50104,
+   "mcv_h": 0.9853218503438504,
+   "rct_longest": 18,
+   "apt_max": 546,
+   "accepted": true
+  },
+  {
+   "qubit": 150,
+   "ones_fraction": 0.51751,
+   "mcv_h": 0.9390380628558778,
+   "rct_longest": 15,
+   "apt_max": 579,
+   "accepted": true
+  },
+  {
+   "qubit": 151,
+   "ones_fraction": 0.46504,
+   "mcv_h": 0.891581085368829,
+   "rct_longest": 17,
+   "apt_max": 592,
+   "accepted": false
+  },
+  {
+   "qubit": 152,
+   "ones_fraction": 0.49896,
+   "mcv_h": 0.9853218503438504,
+   "rct_longest": 18,
+   "apt_max": 552,
+   "accepted": true
+  },
+  {
+   "qubit": 153,
+   "ones_fraction": 0.50115,
+   "mcv_h": 0.9850077100649951,
+   "rct_longest": 17,
+   "apt_max": 546,
+   "accepted": true
+  },
+  {
+   "qubit": 154,
+   "ones_fraction": 0.50843,
+   "mcv_h": 0.9643691792815207,
+   "rct_longest": 17,
+   "apt_max": 555,
+   "accepted": true
+  },
+  {
+   "qubit": 155,
+   "ones_fraction": 0.50274,
+   "mcv_h": 0.9804746414362229,
+   "rct_longest": 17,
+   "apt_max": 551,
+   "accepted": true
+  }
+ ],
+ "stream_bits": 13800000,
+ "stream_ones_fraction": 0.504478695652174,
+ "h_worst_accepted_qubit_mcv": 0.9033457193301401,
+ "h_stream_mcv": 0.9861435952259909,
+ "h_stream_markov": 0.987161980090303,
+ "h_claimed": 0.9033457193301401,
+ "stream_rct": {
+  "cutoff": 24,
+  "longest_run": 24,
+  "pass": false
+ },
+ "stream_apt": {
+  "cutoff": 624,
+  "window": 1024,
+  "max_count": 571,
+  "windows": 13476,
+  "pass": true
+ },
+ "rct_cutoff": 24,
+ "apt_cutoff": 624,
+ "raw_bits_per_pulse": 640,
+ "slices_total": 21562,
+ "slices_dropped_rct": 1,
+ "slices_dropped_apt": 0,
+ "apt_windows_alarmed": 0,
+ "expected_false_alarm_note": "RCT/APT are online tests with a per-sample false alarm rate near 2^-20; on ~1e7 samples a handful of alarms is expected. Affected slices are discarded, never used.",
+ "calibration_last_update": "2026-11-30 20:37:29-06:00",
+ "calibration_median_accepted": {
+  "t1_s": "0.000165943",
+  "t2_s": "8.54696e-05",
+  "readout_error": "0.0219727"
+ }
+}

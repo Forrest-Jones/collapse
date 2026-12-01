@@ -1,0 +1,59 @@
+name: Beacon
+# Publishes every pulse whose scheduled time has passed, from the pre-committed,
+# encrypted pool of IBM Quantum bits. No QPU calls happen here.
+on:
+  schedule:
+    - cron: "3 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: beacon
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Publish due pulses
+        env:
+          COLLAPSE_MLDSA_SK: ${{ secrets.COLLAPSE_MLDSA_SK }}
+          COLLAPSE_POOL_KEY: ${{ secrets.COLLAPSE_POOL_KEY }}
+        run: collapse publish
+      - name: Verify before committing
+        run: collapse verify --source docs
+      - name: Commit
+        run: |
+          git config user.name "collapse-beacon[bot]"
+          git config user.email "collapse-beacon@users.noreply.github.com"
+          git add docs/pulses docs/batches
+          if git diff --cached --quiet; then echo "nothing due"; exit 0; fi
+          git commit -m "pulse: $(python -c 'import json;print(json.load(open("docs/pulses/latest.json"))["index"])')"
+          git pull --rebase origin main
+          git push origin HEAD:main
+  deploy:
+    needs: publish
+    if: always() && (needs.publish.result == 'success' || needs.publish.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4

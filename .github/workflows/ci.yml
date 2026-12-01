@@ -1,0 +1,36 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install
+        run: |
+          pip install -e ".[test]"
+          npm --prefix web ci
+      - name: Python tests (pipeline, tamper detection, published chain)
+        run: pytest -q
+      - name: JS tests (cross-implementation vectors, ML-DSA interop, drand BLS)
+        run: npm --prefix web test
+      - name: Bundle is up to date
+        run: |
+          npm --prefix web run build
+          git diff --exit-code docs/assets/app.js
+      - name: Verify published chain with the Node verifier (incl. drand BLS)
+        run: node web/verify-cli.mjs docs
+      - name: No secrets in the repo
+        run: |
+          ! git ls-files | grep -E '\.(sk|key|npy)$'
+          ! git grep -nE 'ibm-apikey|"apikey"|BEGIN (RSA|EC|OPENSSH) PRIVATE' -- ':!.github/workflows/ci.yml'

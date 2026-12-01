@@ -1,0 +1,20 @@
+{
+  "name": "collapse-verifier",
+  "version": "1.0.0",
+  "description": "Collapse browser + Node verifier",
+  "scripts": {
+    "build": "esbuild src/app.js --bundle --minify --format=esm --outfile=../docs/assets/app.js",
+    "test": "node --test test/*.test.js"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@noble/curves": "^2.4.0",
+    "@noble/hashes": "^2.4.0",
+    "@noble/post-quantum": "^0.7.1"
+  },
+  "private": true,
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
